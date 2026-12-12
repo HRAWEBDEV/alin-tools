@@ -61,6 +61,7 @@ import {
 } from '../../../rooms-management/out-of-order-rooms/services/outOfOrderApiActions';
 import NewOutOfOrderRoom from '../../../rooms-management/out-of-order-rooms/components/NewOutOfOrderRoom';
 import GuestExpenses from '../guest-expenses/GuestExpenses';
+import MinibarCostsDialog from '../minibar/MinibarCostsDialog';
 
 export default function RoomMenu({
  dic,
@@ -85,6 +86,8 @@ export default function RoomMenu({
  setShowOutOfOrder,
  showGuestExpenses,
  setShowGuestExpenses,
+ showMinibar,
+ setShowMinibar,
 }: {
  dic: RoomsRackDictionary;
  roomControlDic: RoomControlDictionary;
@@ -107,6 +110,8 @@ export default function RoomMenu({
  setShowOutOfOrder: (state: boolean) => unknown;
  showGuestExpenses: boolean;
  setShowGuestExpenses: (state: boolean) => unknown;
+ showMinibar: boolean;
+ setShowMinibar: (state: boolean) => unknown;
  outOfOrderDic: OutOfOrderRoomsDictionary;
 }) {
  const queryClient = useQueryClient();
@@ -359,6 +364,16 @@ export default function RoomMenu({
              variant='outline'
              className='justify-start text-start h-12'
              size='lg'
+             onClick={() => {
+              setShowMinibar(true);
+             }}
+            >
+             {dic.options.mibiar}
+            </Button>
+            <Button
+             variant='outline'
+             className='justify-start text-start h-12'
+             size='lg'
              onClick={() => setShowRoomNotes(true)}
             >
              {dic.options.roomNotes}
@@ -476,6 +491,12 @@ export default function RoomMenu({
         }}
        />
       </FormProvider>
+      <MinibarCostsDialog
+       dic={dic}
+       onChangeOpen={setShowMinibar}
+       roomLabel={room.roomLabel}
+       open={showMinibar}
+      />
       <GuestExpenses
        dic={dic}
        registerID={room.registerID!}

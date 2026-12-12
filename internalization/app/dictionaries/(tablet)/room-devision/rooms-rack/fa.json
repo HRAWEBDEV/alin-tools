@@ -91,7 +91,8 @@
   "roomNotes": "یادداشت ها",
   "cancelOutOfOrder": "اتمام خارج از سرویس",
   "outOfOrder": "خارج از سرویس",
-  "guestExpenses": "هزینه های مهمان"
+  "guestExpenses": "هزینه های مهمان",
+  "mibiar": "مینی‌بار"
  },
  "tools": {
   "lastUpdate": "آخرین بروزرسانی",
@@ -203,6 +204,10 @@
  },
  "rackNotificationsBoard": {
   "title": "اعلانات"
+ },
+ "minibarCosts": {
+  "title": "ثبت مینی‌بار",
+  "roomLabel": "شماره اتاق"
  },
  "guestExpenses": {
   "title": "هزینه های مهمان اتاق",
