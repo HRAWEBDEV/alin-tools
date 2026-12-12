@@ -5,6 +5,11 @@ import {
  DialogTitle,
  DialogContent,
 } from '@/components/ui/dialog';
+import { useQuery } from '@tanstack/react-query';
+import {
+ getItemProgramsApi,
+ getMinibarItemPrograms,
+} from '../../services/minbar-costs/minibarCostsApiActions';
 
 export default function MinibarCostsDialog({
  dic,
@@ -17,6 +22,11 @@ export default function MinibarCostsDialog({
  roomLabel: string;
  onChangeOpen: (state: boolean) => unknown;
 }) {
+ const {} = useQuery({
+  queryKey: [getItemProgramsApi],
+  async queryFn() {},
+ });
+
  return (
   <Dialog open={open} onOpenChange={onChangeOpen}>
    <DialogContent className='w-full h-full max-sm:rounded-none max-w-[unset]! sm:w-[min(98%,70rem)] gap-0 p-0 sm:h-[95svh] overflow-hidden flex flex-col'>
