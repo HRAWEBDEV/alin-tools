@@ -8,7 +8,10 @@ import {
  DrawerHeader,
  DrawerTitle,
 } from '@/components/ui/drawer';
-import { type Rack } from '../../services/roomsRackApiActions';
+import {
+ type InitialData,
+ type Rack,
+} from '../../services/roomsRackApiActions';
 import {
  RoomStateGroup,
  RoomStateKind as RoomStateKindTypes,
@@ -88,10 +91,14 @@ export default function RoomMenu({
  setShowGuestExpenses,
  showMinibar,
  setShowMinibar,
+ initialData,
+ initialDataIsSuccess,
 }: {
  dic: RoomsRackDictionary;
  roomControlDic: RoomControlDictionary;
  room: Rack | null;
+ initialData?: InitialData;
+ initialDataIsSuccess: boolean;
  isOpen: boolean;
  setIsOpen: (state: boolean) => unknown;
  showRoomStateKind: boolean;
@@ -491,12 +498,17 @@ export default function RoomMenu({
         }}
        />
       </FormProvider>
-      <MinibarCostsDialog
-       dic={dic}
-       onChangeOpen={setShowMinibar}
-       roomLabel={room.roomLabel}
-       open={showMinibar}
-      />
+      {initialDataIsSuccess && room.registerID && initialData && (
+       <MinibarCostsDialog
+        dic={dic}
+        registerID={room.registerID}
+        roomID={room.roomID}
+        onChangeOpen={setShowMinibar}
+        roomLabel={room.roomLabel}
+        open={showMinibar}
+        program={initialData.minibar.id}
+       />
+      )}
       <GuestExpenses
        dic={dic}
        registerID={room.registerID!}

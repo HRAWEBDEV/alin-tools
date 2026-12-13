@@ -8,12 +8,12 @@ function getMinibarItemPrograms({
  signal,
  searchText,
 }: {
- programID: number;
+ programID: string;
  signal: AbortSignal;
  searchText?: string;
 }) {
  const searchParams = new URLSearchParams([
-  ['programID', programID.toString()],
+  ['programID', programID],
   ['itemType', '3'],
  ]);
  if (searchText) searchParams.set('searchText', searchText);
@@ -25,6 +25,11 @@ function getMinibarItemPrograms({
   },
  );
 }
+function applyNoMinibar({ registerID }: { registerID: number }) {
+ return axios.post(
+  `Reception/RoomGuestCost/SaveEmptyMinibar?registerID=${registerID}`,
+ );
+}
 
 export type { ItemProgram };
-export { getItemProgramsApi, getMinibarItemPrograms };
+export { getItemProgramsApi, getMinibarItemPrograms, applyNoMinibar };

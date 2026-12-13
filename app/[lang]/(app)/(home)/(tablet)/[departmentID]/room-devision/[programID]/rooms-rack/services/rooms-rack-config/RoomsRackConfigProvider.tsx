@@ -874,6 +874,8 @@ export function RoomsRackConfigProvider({
     {children}
     <RoomMenu
      isOpen={showRackMenu}
+     initialData={initData}
+     initialDataIsSuccess={initDataIsSuccess}
      outOfOrderDic={outOfOrderDic}
      roomControlDic={roomControlDic}
      showRoomStateKind={showRoomStateKind}
