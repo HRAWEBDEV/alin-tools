@@ -214,6 +214,8 @@
   "noMinibar": "مینی‌بار ندارد",
   "showSelectedItems": "نمایش آیتم‌های انتخاب شده",
   "showAllItems": "نمایش همه آیتم‌ها",
+  "comment": "توضیحات",
+  "commentPlaceholder": "توضیحی برای این آیتم بنویسید ...",
   "confirm": "تایید",
   "cancel": "انصراف"
  },

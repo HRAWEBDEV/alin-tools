@@ -17,6 +17,7 @@ import {
  applyNoMinibar,
 } from '../../services/minbar-costs/minibarCostsApiActions';
 import MinibarList from './MinibarList';
+import MinibarInvoiceTotals from './MinibarInvoiceTotals';
 import LinearLoading from '@/app/[lang]/(app)/components/LinearLoading';
 import UnExpectedError from '@/app/[lang]/(app)/components/UnExpectedError';
 import { Field } from '@/components/ui/field';
@@ -203,6 +204,17 @@ export default function MinibarCostsDialog({
   });
  }
 
+ function handleUpdateInvoiceItemComment(itemID: number, comment: string) {
+  setInvoiceItems((pre) =>
+   pre.map((item) => {
+    if (item.itemID === itemID) {
+     return { ...item, comment };
+    }
+    return item;
+   }),
+  );
+ }
+
  const pendAction = isPendingNoMinibar || isPendingConfirmMinibar;
 
  return (
@@ -312,6 +324,7 @@ export default function MinibarCostsDialog({
           invoices={invoiceItems}
           items={visibleItemPrograms}
           onUpdateInvoiceItemCount={handleUpdateInvoiceItemCount}
+          onUpdateInvoiceItemComment={handleUpdateInvoiceItemComment}
          />
         ) : (
          <div>
@@ -321,6 +334,9 @@ export default function MinibarCostsDialog({
        </>
       )}
      </div>
+    )}
+    {showSelectedInvoices && (
+     <MinibarInvoiceTotals dic={dic} invoices={invoiceItems} />
     )}
     <DialogFooter className='border-t border-border p-4 py-2'>
      <Button
