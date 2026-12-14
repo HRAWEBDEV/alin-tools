@@ -137,6 +137,9 @@ export function RoomsRackConfigProvider({
  const [showGuestExpenses, setShowGuestExpenses] = useState(false);
  const [showRoomNotes, setShowRoomNotes] = useState(false);
  const [rackView, setRackView] = useState<RackView>(rackSetting.layout);
+ const [ltrRoomsDirection, setLtrRoomsDirection] = useState(
+  rackSetting.ltrRoomsDirection,
+ );
  const targetSelectedRoom = selectedRoom
   ? rackRooms.find((item) => item.roomLabel === selectedRoom.roomLabel) || null
   : null;
@@ -193,6 +196,12 @@ export function RoomsRackConfigProvider({
  function handleChangeRackView(view: RackView) {
   setRackView(view);
   changeRackSetting('layout', view);
+ }
+
+ function handleChangeLtrRoomsDirection(value?: boolean) {
+  const newState = value === undefined ? !ltrRoomsDirection : value;
+  changeRackSetting('ltrRoomsDirection', newState);
+  setLtrRoomsDirection(newState);
  }
 
  function handleChangePage(action: ChangePageActions) {
@@ -840,10 +849,12 @@ export function RoomsRackConfigProvider({
    isSuccess: rackInfoIsSucess,
    isError: rackInfoIsError,
   },
-  rack: {
-   data: rackRooms,
-   rackView,
-   onChangeRackView: handleChangeRackView,
+   rack: {
+    data: rackRooms,
+    rackView,
+    ltrRoomsDirection,
+    changeLtrRoomsDirection: handleChangeLtrRoomsDirection,
+    onChangeRackView: handleChangeRackView,
    selectedRoom,
    onChangeSelectedRoom: handleChangeSelectedRoom,
    showRackMenu,

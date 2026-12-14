@@ -62,9 +62,9 @@ export default function RackTools({ dic }: { dic: RoomsRackDictionary }) {
     {dic.title}
    </h1>
    <div className='py-2 sticky top-0 z-2 bg-background'>
-    <div className='flex gap-2 items-center mb-2'>
-     <div className='flex gap-2'>
-      {!isFutureRack && (
+     <div className='flex gap-2 items-center mb-2'>
+      <div className='flex gap-2'>
+       {!isFutureRack && (
        <Button size='lg' onClick={() => toggleRackReport()}>
         <FaArchive className='size-4' />
         <span className='hidden md:inline'>

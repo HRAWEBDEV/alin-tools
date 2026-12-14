@@ -43,6 +43,8 @@ type RackConfig = {
  rack: {
   data: Rack[];
   rackView: RackView;
+  ltrRoomsDirection: boolean;
+  changeLtrRoomsDirection: (value?: boolean) => unknown;
   onChangeRackView: (view: RackView) => unknown;
   showRackMenu: boolean;
   onShowRackMenu: (room: { roomLabel: Rack['roomLabel'] }) => unknown;

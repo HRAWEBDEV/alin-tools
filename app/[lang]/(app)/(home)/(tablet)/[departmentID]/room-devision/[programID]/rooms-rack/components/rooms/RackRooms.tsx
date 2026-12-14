@@ -15,6 +15,10 @@ export default function RackRooms({
 }) {
  const { rack } = useRackConfigContext();
 
+ const {
+  ltrRoomsDirection,
+ } = rack;
+
  if (rack.isSuccess && !rack.data.length)
   return (
    <div className='grow'>
@@ -33,6 +37,9 @@ export default function RackRooms({
   <div className='grow '>
    {rack.isLoading && <LinearLoading />}
    <div
+    style={{
+     direction: ltrRoomsDirection ? 'ltr' : 'unset',
+    }}
     data-layout-minimal={rack.rackView === 'minimal'}
     className='grid gap-3 grid-cols-[repeat(auto-fill,minmax(9rem,9.5rem))] data-[layout-minimal=true]:grid-cols-[repeat(auto-fill,minmax(5.8rem,6rem))] justify-center pb-4 data-[layout-minimal=true]:gap-2'
    >

@@ -35,9 +35,11 @@ import { rackLimitOptions } from '../../utils/rackLimitOptions';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { IoAppsOutline, IoGridOutline } from 'react-icons/io5';
 import { BsGripHorizontal } from 'react-icons/bs';
+import { BedDouble } from 'lucide-react';
+import { FaLongArrowAltRight } from 'react-icons/fa';
 
 export default function RackFilters({ dic }: { dic: RoomsRackDictionary }) {
- const { locale } = useBaseConfig();
+ const { locale, localeInfo } = useBaseConfig();
  const {
   initData,
   rack: {
@@ -47,6 +49,8 @@ export default function RackFilters({ dic }: { dic: RoomsRackDictionary }) {
    rackFutureDateStart,
    rackView,
    onChangeRackView,
+   ltrRoomsDirection,
+   changeLtrRoomsDirection,
   },
  } = useRackConfigContext();
  const { control, setValue, watch } = useFormContext<RackFiltersSchema>();
@@ -55,7 +59,21 @@ export default function RackFilters({ dic }: { dic: RoomsRackDictionary }) {
 
  return (
   <>
-   <div className='px-2'>
+   <div className='px-2 flex gap-2 items-center justify-end'>
+    {localeInfo.contentDirection === 'rtl' && (
+     <Button
+      data-active-ltr-rooms={ltrRoomsDirection}
+      variant='outline'
+      size='icon-lg'
+      className='text-purple-700 border-purple-700 dark:text-purple-400 dark:border-purple-400 data-[active-ltr-rooms=true]:bg-purple-700 dark:data-[active-ltr-rooms=true]:bg-purple-400 data-[active-ltr-rooms=true]:text-white dark:data-[active-ltr-rooms=true]:text-white'
+      onClick={() => changeLtrRoomsDirection()}
+     >
+      <div className='flex flex-col items-center justify-center'>
+       <BedDouble className='size-5' />
+       <FaLongArrowAltRight className='size-3' />
+      </div>
+     </Button>
+    )}
     <Tabs
      value={rackView}
      onValueChange={(newValue) => {
