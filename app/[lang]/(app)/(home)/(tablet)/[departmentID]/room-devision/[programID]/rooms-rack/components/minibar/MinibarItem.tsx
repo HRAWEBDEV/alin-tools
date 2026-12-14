@@ -17,6 +17,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
+import { InputGroupInput } from '@/components/ui/input-group';
+import { NumericFormat } from 'react-number-format';
 
 export default function MinibarItem({
  dic,
@@ -68,7 +70,19 @@ export default function MinibarItem({
       <span className='text-neutral-600 dark:text-neutral-400 basis-16 text-start'>
        {dic.invoiceDetails.amount}:{' '}
       </span>
-      <span className='font-medium'>{itemCount}</span>
+      <span className='font-medium w-12'>
+       <NumericFormat
+        decimalScale={0}
+        allowNegative={false}
+        min={0}
+        className='px-1 border border-neutral-500/30 rounded-md py-0 h-5 text-center'
+        value={itemCount}
+        onValueChange={({ floatValue }) => {
+         onUpdateInvoiceItemCount(item.itemID, floatValue || 0);
+        }}
+        customInput={InputGroupInput}
+       />
+      </span>
      </div>
      <div className='flex flex-wrap gap-1 items-center'>
       <span className='text-sm text-neutral-600 dark:text-neutral-400 basis-16 text-start'>
