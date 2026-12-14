@@ -12,6 +12,7 @@ type InitialData = {
  customers: Combo[];
  racks: Combo[];
  validMinutes: number;
+ minibar: { id: string };
  roomingTime: {
   item1: number;
   item2: number;

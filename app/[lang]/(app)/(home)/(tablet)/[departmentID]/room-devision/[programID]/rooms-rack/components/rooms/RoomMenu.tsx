@@ -8,7 +8,10 @@ import {
  DrawerHeader,
  DrawerTitle,
 } from '@/components/ui/drawer';
-import { type Rack } from '../../services/roomsRackApiActions';
+import {
+ type InitialData,
+ type Rack,
+} from '../../services/roomsRackApiActions';
 import {
  RoomStateGroup,
  RoomStateKind as RoomStateKindTypes,
@@ -61,6 +64,7 @@ import {
 } from '../../../rooms-management/out-of-order-rooms/services/outOfOrderApiActions';
 import NewOutOfOrderRoom from '../../../rooms-management/out-of-order-rooms/components/NewOutOfOrderRoom';
 import GuestExpenses from '../guest-expenses/GuestExpenses';
+import MinibarCostsDialog from '../minibar/MinibarCostsDialog';
 
 export default function RoomMenu({
  dic,
@@ -85,10 +89,16 @@ export default function RoomMenu({
  setShowOutOfOrder,
  showGuestExpenses,
  setShowGuestExpenses,
+ showMinibar,
+ setShowMinibar,
+ initialData,
+ initialDataIsSuccess,
 }: {
  dic: RoomsRackDictionary;
  roomControlDic: RoomControlDictionary;
  room: Rack | null;
+ initialData?: InitialData;
+ initialDataIsSuccess: boolean;
  isOpen: boolean;
  setIsOpen: (state: boolean) => unknown;
  showRoomStateKind: boolean;
@@ -107,6 +117,8 @@ export default function RoomMenu({
  setShowOutOfOrder: (state: boolean) => unknown;
  showGuestExpenses: boolean;
  setShowGuestExpenses: (state: boolean) => unknown;
+ showMinibar: boolean;
+ setShowMinibar: (state: boolean) => unknown;
  outOfOrderDic: OutOfOrderRoomsDictionary;
 }) {
  const queryClient = useQueryClient();
@@ -359,6 +371,16 @@ export default function RoomMenu({
              variant='outline'
              className='justify-start text-start h-12'
              size='lg'
+             onClick={() => {
+              setShowMinibar(true);
+             }}
+            >
+             {dic.options.mibiar}
+            </Button>
+            <Button
+             variant='outline'
+             className='justify-start text-start h-12'
+             size='lg'
              onClick={() => setShowRoomNotes(true)}
             >
              {dic.options.roomNotes}
@@ -476,6 +498,17 @@ export default function RoomMenu({
         }}
        />
       </FormProvider>
+      {initialDataIsSuccess && room.registerID && initialData && (
+       <MinibarCostsDialog
+        dic={dic}
+        registerID={room.registerID}
+        roomID={room.roomID}
+        onChangeOpen={setShowMinibar}
+        roomLabel={room.roomLabel}
+        open={showMinibar}
+        program={initialData.minibar.id}
+       />
+      )}
       <GuestExpenses
        dic={dic}
        registerID={room.registerID!}
