@@ -8,7 +8,8 @@ export type ActiveView = 'orderConfig' | 'salonsConfig' | 'themeToggler';
 interface Settings {
  isOpen: boolean;
  toggleIsOpen: () => void;
- activeView: string | null;
+ closeSettings: () => void;
+ activeView: ActiveView | null;
  setActiveView: Dispatch<SetStateAction<ActiveView | null>>;
  orderConfigSetup: {
   orderConfig: OrderConfig;
