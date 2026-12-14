@@ -99,6 +99,7 @@ export default function MinibarCostsDialog({
   queryClient.invalidateQueries({
    queryKey: [roomsRackBaseKey, 'guest-expenses', 'invoices'],
   });
+  setInvoiceItems([]);
  }
 
  const { mutate: confirmNoMinibar, isPending: isPendingNoMinibar } =
