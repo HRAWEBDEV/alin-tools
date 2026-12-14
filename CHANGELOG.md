@@ -1,5 +1,9 @@
 # CHANGE LOGS
 
+## 3.2.2
+
+- add rack and salons disconnection alert (hra-done)
+
 ## 3.2.0
 
 - add rack minibar (hra-done)
