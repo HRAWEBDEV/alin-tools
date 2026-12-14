@@ -146,7 +146,9 @@ export default function MinibarCostsDialog({
     showItem = !!invoiceItemsMap.has(item.itemID);
    }
    if (showItem && dbSearchValue) {
-    showItem = !!item.itemName?.includes(dbSearchValue);
+    showItem =
+     !!item.itemName?.includes(dbSearchValue) ||
+     !!item.itemCode?.toString().includes(dbSearchValue);
    }
    return showItem;
   });
