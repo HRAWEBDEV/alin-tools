@@ -1,6 +1,8 @@
 {
  "title": "سالن‌هــا",
  "noItemsFound": "آیتمی یافت نشد",
+ "connectionClosed": "ارتباط با سرویس قطع شده است",
+ "reloadConnection": "بروزرسانی مجدد",
  "toTransferTableSelectSelectAvailableTables": "به منظور انجام عملیات انتقال یکی از جایگاه‌های زیر را انتخاب کنید",
  "transferTo": "منتقل شود به:",
  "cancelTransfer": "لغو انتقال",

@@ -42,6 +42,8 @@ import {
  saveSalonsSettings,
 } from '../../utils/newSalonsSetting';
 import TablePaymentModal from '../../components/table-payment/TablePaymentModal';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertCircleIcon } from 'lucide-react';
 
 const salonsRefreshStaleTime = 1000 * 60; // per minute
 
@@ -501,6 +503,29 @@ export default function SalonBaseConfigProvider({
 
  return (
   <salonBaseConfigContext.Provider value={ctx}>
+   {connection?.state === signalR.HubConnectionState.Disconnected && (
+    <div className='p-2 pt-8'>
+     <div className='w-[min(100%,40rem)] mx-auto'>
+      <Alert variant='destructive' className='bg-destructive/10'>
+       <AlertCircleIcon />
+       <AlertDescription className='font-medium text-md'>
+        {dic.connectionClosed}.
+       </AlertDescription>
+       <div className='mt-4'>
+        <Button
+         size='sm'
+         variant='destructive'
+         onClick={() => {
+          location.reload();
+         }}
+        >
+         {dic.reloadConnection}
+        </Button>
+       </div>
+      </Alert>
+     </div>
+    </div>
+   )}
    {children}
    {!!selectedTable &&
     showTablePayment &&

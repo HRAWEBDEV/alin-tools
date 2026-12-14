@@ -77,6 +77,9 @@ import {
  getInitialData as getNotesInitData,
 } from '../room-notes/RackRoomNotesApiActions';
 import RackNotifsBoard from '../../components/rack-notifs-board/RackNotifsBoard';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { AlertCircleIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const rackRefreshStaleTime = 1000 * 60; // per minute
 
@@ -870,6 +873,30 @@ export function RoomsRackConfigProvider({
 
  return (
   <rackConfigContext.Provider value={ctx}>
+   {(rackReportConnection?.state === signalR.HubConnectionState.Disconnected ||
+    connection?.state === signalR.HubConnectionState.Disconnected) && (
+    <div className='p-2 pt-8'>
+     <div className='w-[min(100%,40rem)] mx-auto'>
+      <Alert variant='destructive' className='bg-destructive/10'>
+       <AlertCircleIcon />
+       <AlertDescription className='font-medium text-md'>
+        {dic.connectionClosed}.
+       </AlertDescription>
+       <div className='mt-4'>
+        <Button
+         size='sm'
+         variant='destructive'
+         onClick={() => {
+          location.reload();
+         }}
+        >
+         {dic.reloadConnection}
+        </Button>
+       </div>
+      </Alert>
+     </div>
+    </div>
+   )}
    <FormProvider {...rackFiltersUseForm}>
     {children}
     <RoomMenu

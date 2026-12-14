@@ -1,5 +1,7 @@
 {
  "title": "رک اتاق ها",
+ "connectionClosed": "ارتباط با سرویس قطع شده است",
+ "reloadConnection": "بروزرسانی مجدد",
  "filters": {
   "page": "صفحه",
   "rackRoomsLimit": "تعداد اتاق نمایشی در هر صفحه",
