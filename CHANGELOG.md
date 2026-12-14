@@ -1,5 +1,9 @@
 # CHANGE LOGS
 
+## 3.2.6
+
+- add table payment check access (hra-done)
+
 ## 3.2.5
 
 - add minibar search code (hra-done)
