@@ -30,6 +30,7 @@ import {
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import NewInvoice from './NewInvoice';
+import LinearLoading from '@/app/[lang]/(app)/components/LinearLoading';
 
 export default function InvoiceDetails({
  dic,
@@ -218,6 +219,7 @@ export default function InvoiceDetails({
      </DialogHeader>
     </DialogHeader>
     <div className='p-2 px-4 grow overflow-auto flex flex-col'>
+     {detailIsFetching && <LinearLoading />}
      <FormProvider {...filtersUseForm}>
       <InvoiceDetailsFilters
        dic={dic}

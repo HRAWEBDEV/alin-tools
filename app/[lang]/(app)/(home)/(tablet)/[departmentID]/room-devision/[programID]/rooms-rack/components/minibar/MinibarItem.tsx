@@ -1,6 +1,5 @@
 'use client';
 import { type RoomsRackDictionary } from '@/internalization/app/dictionaries/(tablet)/room-devision/rooms-rack/dictionary';
-import { MdTouchApp } from 'react-icons/md';
 import { useCurrencyFormatter } from '@/hooks/useCurrencyFormatter';
 import { FaPlus, FaMinus, FaRegCommentDots } from 'react-icons/fa';
 import { type ItemProgram } from '../../services/minbar-costs/minibarCostsApiActions';
@@ -51,9 +50,6 @@ export default function MinibarItem({
     data-picked={itemCount > 0}
     className='border border-border rounded-md p-1 px-3 bg-neutral-100 dark:bg-neutral-900 relative isolate pe-12! data-[picked="true"]:border-secondary data-[picked="true"]:bg-teal-500/10'
    >
-    <div className='absolute bottom-0 end-0 -z-1 opacity-60'>
-     <MdTouchApp className='size-24 text-neutral-200 dark:text-neutral-800' />
-    </div>
     <div className='flex flex-wrap justify-between gap-1 mb-0.5'>
      <div>
       <span className='text-sm text-neutral-600 dark:text-neutral-400'>

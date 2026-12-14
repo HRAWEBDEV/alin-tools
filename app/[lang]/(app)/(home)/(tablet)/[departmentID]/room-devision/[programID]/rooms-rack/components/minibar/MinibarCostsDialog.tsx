@@ -10,7 +10,7 @@ import {
  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useQuery, useMutation } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
  getItemProgramsApi,
  getMinibarItemPrograms,
@@ -43,6 +43,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { saveGuestInvoices } from '../../services/guest-expenses/guestExpensesApiActions';
 import { AxiosError } from 'axios';
 import { toast } from 'sonner';
+import { roomsRackBaseKey } from '../../services/roomsRackApiActions';
 
 export default function MinibarCostsDialog({
  dic,
@@ -61,6 +62,7 @@ export default function MinibarCostsDialog({
  program: string;
  onChangeOpen: (state: boolean) => unknown;
 }) {
+ const queryClient = useQueryClient();
  const editDate = useRef(new Date());
  const [searchValue, setSearchValue] = useState('');
  const [showSelectedInvoices, setShowSelectedInvoices] = useState(false);
@@ -93,6 +95,12 @@ export default function MinibarCostsDialog({
   },
  });
 
+ function invalidateInvoice() {
+  queryClient.invalidateQueries({
+   queryKey: [roomsRackBaseKey, 'guest-expenses', 'invoices'],
+  });
+ }
+
  const { mutate: confirmNoMinibar, isPending: isPendingNoMinibar } =
   useMutation({
    mutationFn() {
@@ -100,6 +108,7 @@ export default function MinibarCostsDialog({
    },
    onSuccess() {
     onChangeOpen(false);
+    invalidateInvoice();
    },
    onError(err: AxiosError<string>) {
     toast.error(err.response?.data);
@@ -109,14 +118,19 @@ export default function MinibarCostsDialog({
  const { mutate: confirmMinibar, isPending: isPendingConfirmMinibar } =
   useMutation({
    mutationFn() {
+    const date = new Date();
     return saveGuestInvoices({
      registerID,
-     invoices: invoiceItems,
+     invoices: invoiceItems.map((item) => ({
+      ...item,
+      dateTimeDateTimeOffset: date.toISOString(),
+     })),
      orderID: null,
     });
    },
    onSuccess() {
     onChangeOpen(false);
+    invalidateInvoice();
    },
    onError(err: AxiosError<string>) {
     toast.error(err.response?.data);
@@ -127,11 +141,11 @@ export default function MinibarCostsDialog({
   if (!isSuccessItemPrograms) return itemPrograms || [];
   return itemPrograms.filter((item) => {
    let showItem = true;
-   if (dbSearchValue) {
-    showItem = !!item.itemName?.includes(dbSearchValue);
-   }
    if (showSelectedInvoices) {
     showItem = !!invoiceItemsMap.has(item.itemID);
+   }
+   if (showItem && dbSearchValue) {
+    showItem = !!item.itemName?.includes(dbSearchValue);
    }
    return showItem;
   });
@@ -177,26 +191,7 @@ export default function MinibarCostsDialog({
    return itemProgramExist
     ? pre.map((item) => {
        if (item.itemID === itemID) {
-        return {
-         id: 0,
-         discount: 0,
-         itemCode: itemProgram.itemCode,
-         itemID: itemProgram.itemID,
-         amount: count,
-         sValue: sValue || 0,
-         arzID: itemProgram.arzID,
-         service: itemService,
-         serviceRate: itemProgram.serviceRate,
-         taxRate: itemProgram.taxRate,
-         tax: itemTax,
-         programID: itemProgram.programID,
-         refProgramID: itemProgram.programID,
-         dateTimeDateTimeOffset: editDate.current.toISOString(),
-         roomingDateTimeOffset: null,
-         registerID,
-         roomID,
-         comment: null,
-        };
+        return { ...updatedInvoice, comment: item.comment };
        }
        return item;
       })
@@ -280,6 +275,7 @@ export default function MinibarCostsDialog({
         <Dialog>
          <DialogTrigger asChild>
           <Button variant='destructive' disabled={pendAction}>
+           {isPendingNoMinibar && <Spinner />}
            {dic.minibarCosts.noMinibar}
           </Button>
          </DialogTrigger>
@@ -328,7 +324,22 @@ export default function MinibarCostsDialog({
          />
         ) : (
          <div>
-          <NoItemFound />
+          {showSelectedInvoices ? (
+           <div className='text-center pt-10'>
+            <p className='font-medium text-lg mb-4'>
+             {dic.minibarCosts.noItemSelected}.
+            </p>
+            <Button
+             className='w-32'
+             variant='outline'
+             onClick={() => setShowSelectedInvoices(false)}
+            >
+             {dic.minibarCosts.selectItem}
+            </Button>
+           </div>
+          ) : (
+           <NoItemFound />
+          )}
          </div>
         )}
        </>
@@ -361,6 +372,7 @@ export default function MinibarCostsDialog({
        confirmMinibar();
       }}
      >
+      {isPendingConfirmMinibar && <Spinner />}
       {dic.minibarCosts.confirm}
      </Button>
     </DialogFooter>
