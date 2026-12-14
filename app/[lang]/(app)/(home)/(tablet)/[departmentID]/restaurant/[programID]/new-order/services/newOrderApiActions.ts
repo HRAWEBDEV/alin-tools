@@ -717,6 +717,13 @@ function printNewOrderCash(orderId: number) {
  );
 }
 
+const checkPaymentAccessApi = '/Restaurant/CloseOrder/PaymentRequirmentChecker';
+function checkPaymentAccess({ signal }: { signal: AbortSignal }) {
+ return axios.get(checkPaymentAccessApi, {
+  signal,
+ });
+}
+
 export type { GetItemProgramsProps };
 
 export {
@@ -756,4 +763,6 @@ export {
  getOrderOtpCodes,
  printNewOrderInvoice,
  printNewOrderCash,
+ checkPaymentAccessApi,
+ checkPaymentAccess,
 };

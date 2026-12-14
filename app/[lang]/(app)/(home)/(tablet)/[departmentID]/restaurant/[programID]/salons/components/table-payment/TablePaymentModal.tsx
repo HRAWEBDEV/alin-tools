@@ -22,6 +22,8 @@ import PaymentOrderInfo from './PaymentOrderInfo';
 import PaymentShop from './PaymentShop';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+ type Order,
+ type OrderItem,
  getOrder,
  getOrderPaymentApi,
  getOrderApi,
@@ -29,8 +31,8 @@ import {
  getOrderItemsApi,
  getOtpCodesApi,
  getOrderOtpCodes,
- type Order,
- type OrderItem,
+ checkPaymentAccessApi,
+ checkPaymentAccess,
 } from '../../../new-order/services/newOrderApiActions';
 import UnExpectedError from '@/app/[lang]/(app)/components/UnExpectedError';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -102,11 +104,27 @@ export default function TablePaymentModal({
  const { routeOwner, routeProgram } = useUserInfoRouter();
 
  const {
+  data: paymentAccess,
+  isSuccess: paymentAccessIsSuccess,
+  isError: paymentAccessIsError,
+  error: paymentAccessError,
+ } = useQuery({
+  queryKey: [checkPaymentAccessApi],
+  staleTime: 'static',
+  gcTime: 0,
+  async queryFn({ signal }) {
+   const res = await checkPaymentAccess({ signal });
+   return res.data;
+  },
+ });
+
+ const {
   data: userOrder,
   isLoading: userOrderLoading,
   isError: userOrderError,
   isSuccess: userOrderSuccess,
  } = useQuery({
+  enabled: paymentAccessIsSuccess,
   staleTime: 'static',
   gcTime: 0,
   queryKey: [getOrderApi, activeOrderId.toString()],
@@ -118,6 +136,7 @@ export default function TablePaymentModal({
 
  const { data: ordersList, isSuccess: isSuccessOrdersList } = useQuery({
   queryKey: [getHallKey, 'ordersList', tableID.toString()],
+  enabled: paymentAccessIsSuccess,
   async queryFn({ signal }) {
    const res = await getTableOrders({
     tableID: tableID,
@@ -135,7 +154,7 @@ export default function TablePaymentModal({
  } = useQuery({
   staleTime: 'static',
   gcTime: 0,
-  enabled: !!activeOrderId,
+  enabled: !!activeOrderId && paymentAccessIsSuccess,
   queryKey: [getOrderItemsApi, activeOrderId],
   async queryFn({ signal }) {
    const { data } = await getOrderItems({ signal, orderID: activeOrderId! });
@@ -151,7 +170,7 @@ export default function TablePaymentModal({
  } = useQuery({
   staleTime: 'static',
   gcTime: 0,
-  enabled: !!activeOrderId,
+  enabled: !!activeOrderId && paymentAccessIsSuccess,
   queryKey: [getOtpCodesApi, activeOrderId?.toString()],
   async queryFn({ signal }) {
    const { data } = await getOrderOtpCodes({ signal, orderID: activeOrderId! });
@@ -298,6 +317,18 @@ export default function TablePaymentModal({
   });
 
  function render() {
+  if (paymentAccessIsError) {
+   const typedError = paymentAccessError as AxiosError<string>;
+   return (
+    <div className='my-2'>
+     <Alert className='max-w-md border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-50'>
+      <AlertCircleIcon />
+      <AlertTitle className='hidden'></AlertTitle>
+      <AlertDescription>{typedError.response?.data}.</AlertDescription>
+     </Alert>
+    </div>
+   );
+  }
   if (userOrderError || userOrderItemsError || orderOtpsIsError) {
    return (
     <div className='my-2'>
