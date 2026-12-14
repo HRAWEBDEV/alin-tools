@@ -1,5 +1,9 @@
 # CHANGE LOGS
 
+## 3.2.0
+
+- add rack minibar (hra-done)
+
 ## 3.1.0
 
 - add auth broadcast (hra-done)
