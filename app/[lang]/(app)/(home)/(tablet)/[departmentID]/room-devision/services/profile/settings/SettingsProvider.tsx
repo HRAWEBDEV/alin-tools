@@ -1,47 +1,80 @@
 'use client';
 import { ReactNode, useState } from 'react';
-import { SettingsContext, type Settings, ActiveView } from './settingsContext';
-import { Drawer, DrawerContent } from '@/components/ui/drawer';
-import { useRoomDevisionShareDictionary } from '../../share-dictionary/roomDevisionShareDictionaryContext';
-import { AnimatePresence } from 'motion/react';
+import {
+	SettingsContext,
+	type Settings,
+	type ActiveView,
+} from './settingsContext';
+import dynamic from 'next/dynamic';
+import SpinnerLoading from './components/SpinnerLoading';
+import {
+	type RackRoomsConfig,
+	defaultStorageRackRoomsConfig,
+	getStorageRackRoomsConfig,
+	setStorageRackRoomsConfig,
+} from './utils/RackRoomsConfigSetting';
+import SettingsMenu from './components/SettingsMenu';
+
+const RackRoomsPanel = dynamic(
+	() => import('./components/rack-rooms/RackRoomsPanel'),
+	{
+		loading: () => <SpinnerLoading />,
+	},
+);
 
 export default function SettingsProvider({
- children,
+	children,
 }: {
- children: ReactNode;
+	children: ReactNode;
 }) {
- const [isOpen, setIsOpen] = useState(false);
- const [activeView, setActiveView] = useState<ActiveView | null>(null);
+	const [isOpen, setIsOpen] = useState(false);
+	const [activeView, setActiveView] = useState<ActiveView | null>(null);
 
- const {} = useRoomDevisionShareDictionary();
+	const [rackRoomsConfig, setRackRoomsConfig] = useState(() => {
+		if (typeof window !== 'undefined') {
+			return getStorageRackRoomsConfig();
+		}
+		return defaultStorageRackRoomsConfig;
+	});
 
- function toggleIsOpen() {
-  setIsOpen(!isOpen);
- }
+	function handleChangeRackRoomsConfig<T extends keyof RackRoomsConfig>(
+		key: T,
+		value: RackRoomsConfig[T],
+	) {
+		const newConfig = {
+			...rackRoomsConfig,
+			[key]: value,
+		};
+		setRackRoomsConfig(newConfig);
+		setStorageRackRoomsConfig(newConfig);
+	}
 
- const ctx: Settings = {
-  isOpen,
-  toggleIsOpen,
-  activeView,
-  setActiveView,
- };
+	function toggleIsOpen() {
+		setIsOpen(!isOpen);
+	}
 
- return (
-  <SettingsContext.Provider value={ctx}>
-   {children}
-   <Drawer
-    open={isOpen}
-    onOpenChange={() => {
-     setActiveView(null);
-     setIsOpen(false);
-    }}
-   >
-    <AnimatePresence mode='wait'>
-     <DrawerContent
-      className={`p-4 [&_div.bg-muted]:bg-primary!  ${activeView ? 'min-h-svh' : 'min-h-[400px]'} transition-all! ease-in-out! duration-300!`}
-     ></DrawerContent>
-    </AnimatePresence>
-   </Drawer>
-  </SettingsContext.Provider>
- );
+	function closeSettings() {
+		setActiveView(null);
+		setIsOpen(false);
+	}
+
+	const ctx: Settings = {
+		isOpen,
+		toggleIsOpen,
+		closeSettings,
+		activeView,
+		setActiveView,
+		rackRoomsConfigSetup: {
+			rackRoomsConfig,
+			onChangeRackRoomsConfig: handleChangeRackRoomsConfig,
+		},
+	};
+
+	return (
+		<SettingsContext.Provider value={ctx}>
+			{children}
+			<SettingsMenu />
+			{activeView === 'rackRooms' && <RackRoomsPanel />}
+		</SettingsContext.Provider>
+	);
 }

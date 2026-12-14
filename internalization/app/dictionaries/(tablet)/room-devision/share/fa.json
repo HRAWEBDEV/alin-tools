@@ -19,19 +19,21 @@
    "connected": "متصل",
    "releases": "تغییرات"
   },
-  "settings": {
-   "title": "تنظیمات",
-   "backBtn": "بازگشت",
-   "closeBtn": "بستن",
-   "buttons": {
-    "orderConfig": "تنظیمات ثبت سفارش",
-    "salonsConfig": "تنظیمات سالن ها",
-    "themeToggler": "پوسته رنگی"
+   "settings": {
+    "title": "تنظیمات",
+    "backBtn": "بازگشت",
+    "closeBtn": "بستن",
+    "buttons": {
+     "rackRooms": "رک اتاق ها"
+    },
+    "components": {
+     "rackRooms": {
+      "title": "انتخاب رک اتاق ها",
+      "building": "ساختمان",
+      "floor": "طبقه"
+     }
+    }
    },
-   "components": {
-    "themeToggler": ""
-   }
-  },
   "navigation": {
    "roomsControl": "کنترل اتاق ها",
    "roomsRack": "رک اتاق ها",
