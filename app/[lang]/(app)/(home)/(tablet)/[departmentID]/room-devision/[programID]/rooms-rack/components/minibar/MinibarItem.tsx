@@ -50,7 +50,7 @@ export default function MinibarItem({
   <>
    <button
     data-picked={itemCount > 0}
-    className='border border-border rounded-md p-1 px-3 bg-neutral-100 dark:bg-neutral-900 relative isolate pe-12! data-[picked="true"]:border-secondary data-[picked="true"]:bg-teal-500/10'
+    className='grid content-start border border-border rounded-md p-1 px-3 bg-neutral-100 dark:bg-neutral-900 relative isolate pe-12! data-[picked="true"]:border-secondary data-[picked="true"]:bg-teal-500/10'
    >
     <div className='flex flex-wrap justify-between gap-1 mb-0.5'>
      <div>
