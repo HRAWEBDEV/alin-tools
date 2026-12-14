@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { type EntranceAndExitRoomsDictionary } from '@/internalization/app/dictionaries/(tablet)/room-devision/entrance-and-exit-rooms/dictionary';
 import EntranceAndExitFilters from './components/EntranceAndExitFilters';
 import EntranceAndExitList from './components/EntranceAndExitList';
@@ -16,6 +17,11 @@ import {
  getInitialData,
  getRooms,
 } from './services/entranceAndExitApiActions';
+import {
+ type RackRoomsConfig,
+ getStorageRackRoomsConfig,
+ defaultStorageRackRoomsConfig,
+} from '../../../services/profile/settings/utils/RackRoomsConfigSetting';
 
 export default function EntranceAndExitRoomsWrapper({
  dic,
@@ -23,9 +29,16 @@ export default function EntranceAndExitRoomsWrapper({
  dic: EntranceAndExitRoomsDictionary;
 }) {
  const dateFns = useDateFns();
+ const [rackRoomsConfig] = useState<RackRoomsConfig>(() => {
+	if (typeof window !== 'undefined') {
+		return getStorageRackRoomsConfig();
+	}
+	return defaultStorageRackRoomsConfig;
+ });
  const filtersUseForm = useForm<EntranceAndExitSchema>({
   defaultValues: {
    ...defaultValues,
+   floor: rackRoomsConfig.floor,
    date: dateFns.startOfToday(),
   },
   resolver: zodResolver(createEntranceAndExitSchema()),

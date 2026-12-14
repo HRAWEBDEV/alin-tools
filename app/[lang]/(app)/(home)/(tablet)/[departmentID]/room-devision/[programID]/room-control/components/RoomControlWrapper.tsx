@@ -20,6 +20,11 @@ import RoomControl from '../../rooms-rack/components/room-control/RoomControl';
 import { type RoomControlProps } from '../utils/roomControlProps';
 import { type EditRoomControlProps } from '../utils/editRoomControlProps';
 import RoomControlList from './RoomControlList';
+import {
+ type RackRoomsConfig,
+ getStorageRackRoomsConfig,
+ defaultStorageRackRoomsConfig,
+} from '../../../services/profile/settings/utils/RackRoomsConfigSetting';
 
 export default function RoomControlWrapper({
  dic,
@@ -33,9 +38,16 @@ export default function RoomControlWrapper({
  >(null);
  const [showEditRoomControl, setShowEditRoomControl] = useState(false);
 
+ const [rackRoomsConfig] = useState<RackRoomsConfig>(() => {
+	if (typeof window !== 'undefined') {
+		return getStorageRackRoomsConfig();
+	}
+	return defaultStorageRackRoomsConfig;
+ });
  const filtersUseForm = useForm<RoomControlSchema>({
   defaultValues: {
    ...defaultValues,
+   floor: rackRoomsConfig.floor,
   },
   resolver: zodResolver(createRoomControlSchema()),
  });

@@ -18,6 +18,11 @@ import {
 } from './services/outOfOrderApiActions';
 import { useDateFns } from '@/hooks/useDateFns';
 import NewOutOfOrderRoom from './components/NewOutOfOrderRoom';
+import {
+ type RackRoomsConfig,
+ getStorageRackRoomsConfig,
+ defaultStorageRackRoomsConfig,
+} from '../../../services/profile/settings/utils/RackRoomsConfigSetting';
 
 export default function OutOfOrderRoomsWrapper({
  dic,
@@ -29,9 +34,16 @@ export default function OutOfOrderRoomsWrapper({
  >(null);
  const [showNew, setShowNew] = useState(false);
  const dateFns = useDateFns();
+ const [rackRoomsConfig] = useState<RackRoomsConfig>(() => {
+	if (typeof window !== 'undefined') {
+		return getStorageRackRoomsConfig();
+	}
+	return defaultStorageRackRoomsConfig;
+ });
  const filtersUseForm = useForm<OutOfOrderRoomsSchema>({
   defaultValues: {
    ...defaultValues,
+   floor: rackRoomsConfig.floor,
    fromDate: dateFns.startOfToday(),
    toDate: dateFns.addYears(dateFns.startOfYear(new Date()), 1),
   },

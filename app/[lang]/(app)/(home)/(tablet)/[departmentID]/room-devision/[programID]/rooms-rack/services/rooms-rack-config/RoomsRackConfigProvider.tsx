@@ -73,9 +73,14 @@ import {
  saveRackSetting,
 } from '../../utils/rackSettingLocalStorage';
 import {
- rackRoomNotesBaseKey,
- getInitialData as getNotesInitData,
+	rackRoomNotesBaseKey,
+	getInitialData as getNotesInitData,
 } from '../room-notes/RackRoomNotesApiActions';
+import {
+	type RackRoomsConfig,
+	getStorageRackRoomsConfig,
+	defaultStorageRackRoomsConfig,
+} from '../../../../services/profile/settings/utils/RackRoomsConfigSetting';
 import RackNotifsBoard from '../../components/rack-notifs-board/RackNotifsBoard';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { AlertCircleIcon } from 'lucide-react';
@@ -102,6 +107,12 @@ export function RoomsRackConfigProvider({
    return getRackSetting();
   }
   return defaultRackSetting;
+ });
+ const [rackRoomsConfig] = useState<RackRoomsConfig>(() => {
+	if (typeof window !== 'undefined') {
+		return getStorageRackRoomsConfig();
+	}
+	return defaultStorageRackRoomsConfig;
  });
  const [showRackBoard, setShowRackBoard] = useState(false);
  const [rackReportIsLoading, setRackReportIsLoading] = useState(false);
@@ -231,14 +242,14 @@ export function RoomsRackConfigProvider({
 
  const rackFiltersUseForm = useForm<RackFiltersSchema>({
   resolver: zodResolver(createRackFiltersSchema()),
-  defaultValues: {
-   building:
-    buildingKeyQueryValue && buildingValueQueryValue
-     ? {
-        key: buildingKeyQueryValue,
-        value: buildingValueQueryValue,
-       }
-     : null,
+   defaultValues: {
+    building:
+     buildingKeyQueryValue && buildingValueQueryValue
+      ? {
+         key: buildingKeyQueryValue,
+         value: buildingValueQueryValue,
+        }
+      : rackRoomsConfig.building,
    customers:
     customersKeyQueryValue && customersValueQueryValue
      ? {
@@ -253,7 +264,7 @@ export function RoomsRackConfigProvider({
         key: floorKeyQueryValue,
         value: floorValueQueryValue,
        }
-     : null,
+     : rackRoomsConfig.floor,
    rackType:
     rackTypeKeyQueryValue && rackTypeValueQueryValue
      ? {
